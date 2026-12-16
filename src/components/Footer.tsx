@@ -25,7 +25,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm text-gray-300 leading-relaxed mb-6">
-              Professional solutions for compliance, real estate, construction and business support.
+              Professional solutions for real estate, construction and property management.
             </p>
             <div className="flex space-x-4">
               <a

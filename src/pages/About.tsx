@@ -39,7 +39,7 @@ export default function About() {
             <div>
               <h2 className="text-section font-bold text-navy mb-6">Who We Are</h2>
               <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                FidelityNet Global Services provides a range of professional solutions across real estate and construction, and consulting and compliance. We aim to understand each client's requirements and provide practical services through clear communication, careful planning, and a professional approach.
+                FidelityNet Global Services provides a range of professional solutions across real estate and construction. We aim to understand each client's requirements and provide practical services through clear communication, careful planning, and a professional approach.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
                 Our team is dedicated to delivering quality service that addresses the unique needs of individuals, businesses, and organisations across Nigeria.

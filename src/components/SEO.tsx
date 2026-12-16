@@ -31,7 +31,7 @@ function buildOrganization() {
     image: `${COMPANY_INFO.domain}/og-image.jpg`,
     slogan: COMPANY_INFO.tagline,
     description:
-      'Real estate management, building construction, property maintenance and compliance advisory services in Nigeria.',
+      'Real estate management, building construction, renovation and property maintenance services in Nigeria.',
     email: COMPANY_INFO.email,
     telephone: COMPANY_INFO.internationalPhone,
     areaServed: { '@type': 'Country', name: 'Nigeria' },
