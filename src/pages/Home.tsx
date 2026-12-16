@@ -20,8 +20,8 @@ const serviceImages: Record<string, string> = {
 
 const carouselSlides = [
   {
-    image: '/images/consulting-african.jpg',
-    alt: 'Professional compliance advisory meeting',
+    image: '/images/hero.jpg',
+    alt: 'Modern city buildings and commercial property',
   },
   {
     image: '/images/construction-african.jpg',
@@ -52,7 +52,7 @@ export default function Home() {
               {COMPANY_INFO.tagline}
             </h1>
             <p className="text-subtitle text-gray-100 mb-8 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-              Practical solutions for compliance, real estate, construction and business support.
+              Practical solutions for real estate, construction and property management.
             </p>
             <p className="text-base text-gray-200 mb-10 max-w-2xl mx-auto animate-slide-up" style={{ animationDelay: '0.3s' }}>
               {COMPANY_INFO.name} works with individuals, businesses, property owners and organisations to understand their requirements and provide practical, professional services tailored to their needs.

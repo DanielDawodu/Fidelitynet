@@ -81,6 +81,7 @@ export const SERVICES: Service[] = [
     title: 'Compliance Advisory',
     description: 'Comprehensive compliance advisory, risk assessment, and regulatory support services.',
     icon: 'Scale',
+    hidden: true,
     items: [
       'Compliance advisory',
       'Risk assessment and audits',
@@ -155,6 +156,7 @@ export const MAJOR_SERVICES: Service[] = [
     title: 'Compliance Advisory',
     description: 'Comprehensive compliance advisory, risk assessment, and regulatory support services.',
     icon: 'Scale',
+    hidden: true,
     items: [
       'Compliance advisory',
       'Risk assessment and audits',
