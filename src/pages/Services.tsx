@@ -11,10 +11,25 @@ const iconMap: Record<string, React.ElementType> = {
   Briefcase,
 };
 
-const serviceImages: Record<string, string> = {
-  'compliance-advisory': '/images/consulting-african.jpg',
-  'real-estate-management': '/images/construction-african.jpg',
-  'business-services': '/images/business-african.jpg',
+interface ServiceImage {
+  src: string;
+  alt: string;
+}
+
+// Images shown beside each service, top to bottom.
+// To swap a photo, replace the file at the path below (same name) or change the path.
+const serviceImages: Record<string, ServiceImage[]> = {
+  'compliance-advisory': [
+    { src: '/images/consulting-african.jpg', alt: 'Compliance advisory meeting' },
+  ],
+  'real-estate-management': [
+    { src: '/images/services/real-estate-1.jpg', alt: 'Construction team reviewing work on a building site' },
+    { src: '/images/construction-african.jpg', alt: 'Modern residential building' },
+    { src: '/images/services/real-estate-3.jpg', alt: 'Construction site with project team' },
+  ],
+  'business-services': [
+    { src: '/images/business-african.jpg', alt: 'Business and corporate services' },
+  ],
 };
 
 export default function Services() {
@@ -47,24 +62,40 @@ export default function Services() {
         <div className="container mx-auto px-4 lg:px-8">
           {VISIBLE_SERVICES.map((service, index) => {
             const IconComponent = iconMap[service.icon];
-            const imageUrl = serviceImages[service.id];
+            const images = serviceImages[service.id] ?? [];
             const isEven = index % 2 === 0;
             return (
               <div
                 key={service.id}
                 id={service.id}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24 scroll-mt-24 ${
+                className={`grid grid-cols-1 lg:grid-cols-2 gap-12 ${
+                  images.length > 1 ? 'items-stretch' : 'items-center'
+                } mb-24 scroll-mt-24 ${
                   index === VISIBLE_SERVICES.length - 1 ? '' : 'lg:mb-24'
                 }`}
               >
-                <div className={isEven ? 'order-1' : 'order-2'}>
-                  <div className="relative rounded-2xl overflow-hidden shadow-elevated">
-                    <img
-                      src={imageUrl}
-                      alt={service.title}
-                      className="w-full h-96 object-cover"
-                    />
-                  </div>
+                <div className={`${isEven ? 'order-1' : 'order-2'} flex flex-col gap-6`}>
+                  {images.length > 1 ? (
+                    images.map((image) => (
+                      <div
+                        key={image.src}
+                        className="relative flex-1 min-h-[16rem] rounded-2xl overflow-hidden shadow-elevated"
+                      >
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          loading="lazy"
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
+                      </div>
+                    ))
+                  ) : (
+                    images.map((image) => (
+                      <div key={image.src} className="relative rounded-2xl overflow-hidden shadow-elevated">
+                        <img src={image.src} alt={image.alt} className="w-full h-96 object-cover" />
+                      </div>
+                    ))
+                  )}
                 </div>
                 <div className={isEven ? 'order-2' : 'order-1'}>
                   <div className="flex items-center space-x-4 mb-6">
