@@ -14,6 +14,7 @@ const iconMap: Record<string, React.ElementType> = {
 interface ServiceImage {
   src: string;
   alt: string;
+  position?: string;
 }
 
 // Images shown beside each service, top to bottom.
@@ -22,10 +23,11 @@ const serviceImages: Record<string, ServiceImage[]> = {
   'compliance-advisory': [
     { src: '/images/consulting-african.jpg', alt: 'Compliance advisory meeting' },
   ],
+  // Ordered by stage of completion: structure going up, work in progress, finished building
   'real-estate-management': [
-    { src: '/images/services/real-estate-1.jpg', alt: 'Construction team reviewing work on a building site' },
-    { src: '/images/construction-african.jpg', alt: 'Modern residential building' },
-    { src: '/images/services/real-estate-3.jpg', alt: 'Construction site with project team' },
+    { src: '/images/services/real-estate-1.jpg', alt: 'Multi-storey building under construction with brickwork and scaffolding', position: 'center 45%' },
+    { src: '/images/services/real-estate-2.jpg', alt: 'Construction team at work on a building site' },
+    { src: '/images/construction-african.jpg', alt: 'Completed modern residential building' },
   ],
   'business-services': [
     { src: '/images/business-african.jpg', alt: 'Business and corporate services' },
@@ -86,6 +88,7 @@ export default function Services() {
                           alt={image.alt}
                           loading="lazy"
                           className="absolute inset-0 w-full h-full object-cover"
+                          style={image.position ? { objectPosition: image.position } : undefined}
                         />
                       </div>
                     ))
